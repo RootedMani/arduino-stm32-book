@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کتاب آردوینو و STM32</title>
+<meta name="claude:search" content="کتاب آموزشی تعاملی فارسی برای دانش‌آموزان دبیرستانی که آردوینو و STM32 را از صفر آموزش می‌دهد. خواننده فصل‌ها را می‌خواند، مدار می‌بندد، کد را کپی می‌کند، آزمونک‌ها را جواب می‌دهد و با شبیه‌سازهای LED، بردبورد، PWM و رجیسترها کار می‌کند. عکس‌های واقعی برد، رنگ فیروزه‌ای آردوینو و آبی ST. An interactive Persian Arduino and STM32 textbook for teens.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1a1c);--ink:light-dark(#10292c,#e6f2f2);--mute:light-dark(#4b6467,#9db5b7);
+--teal:#00878f;--teal2:light-dark(#e3f4f4,#0f3134);--st:#03234b;--st2:light-dark(#e6edf7,#0d2140);
+--hot:#ff5a36;--hot2:light-dark(#fff0eb,#3a1810);--line:light-dark(#cfe0e1,#24403f);--card:light-dark(#ffffff,#112629);
+--codebg:#0e2326;--ok:#0a8a4a;--bad:#d1342f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 Vazirmatn,Tahoma,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--teal)}
+h1,h2,h3{line-height:1.25;margin:0 0 .5em}
+h2{font-size:clamp(28px,4.4vw,44px);font-weight:800}
+h3{font-size:22px;font-weight:800;margin-top:1.6em}
+p{margin:0 0 1em}
+.wrap{max-width:1120px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.prose{max-width:740px}
+code,pre,.ltr{direction:ltr;unicode-bidi:isolate;font-family:"JetBrains Mono",Consolas,monospace}
+code{font-size:.86em;background:var(--teal2);padding:1px 6px;border-radius:5px}
+pre{margin:0;padding:18px;overflow-x:auto;font-size:14.5px;line-height:1.65;text-align:left;color:#d8f0ee}
+.code{background:var(--codebg);border-radius:14px;margin:1em 0 1.4em;overflow:hidden;position:relative}
+.code .bar{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;background:#173337;color:#9fc8c5;font-size:13px;direction:ltr}
+.code button{font:inherit;font-size:13px;background:#24494d;color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer;min-height:34px}
+.k{color:#ffb86b}.c{color:#7fa8a4}.s{color:#b9f18d}.n{color:#ff9e8a}.f{color:#7fd8ff}
+
+/* top nav */
+nav.top{position:sticky;top:0;z-index:20;background:light-dark(rgba(255,255,255,.94),rgba(11,26,28,.94));backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .in{display:flex;gap:6px;align-items:center;padding:8px max(3vw,12px);overflow-x:auto;scrollbar-width:none}
+nav.top a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:6px 11px;border-radius:999px;white-space:nowrap}
+nav.top a:hover,nav.top a.on{background:var(--teal2)}
+nav.top a.st{color:light-dark(var(--st),#9cc0ff)}
+#prog{height:4px;background:var(--line)}#prog i{display:block;height:100%;width:0;background:var(--hot);transition:width .4s}
+
+/* cover */
+.cover{background:var(--teal);color:#fff;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.cover h1{font-size:clamp(36px,6vw,64px);font-weight:800;line-height:1.08}
+.cover p{font-size:clamp(17px,2vw,20px);opacity:.95}
+.cover .pics{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;align-items:end}
+.cover .pics img{border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.cover .pics figure{margin:0}
+.cover figcaption{font-size:13px;opacity:.85;margin-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:12px;border:0;font:600 16px Vazirmatn,sans-serif;cursor:pointer;text-decoration:none}
+.btn.hot{background:var(--hot);color:#fff}.btn.ghost{background:rgba(255,255,255,.14);color:#fff}
+.btn.teal{background:var(--teal);color:#fff}.btn.line{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media(max-width:820px){.cover{grid-template-columns:1fr}}
+
+/* map of book */
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:18px}
+.map a{display:flex;gap:10px;align-items:flex-start;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.map a b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--teal2);color:var(--teal);font-weight:800}
+.map a.st b{background:var(--st2);color:light-dark(var(--st),#9cc0ff)}
+.map a.done b{background:var(--ok);color:#fff}
+.map small{display:block;color:var(--mute);font-size:13.5px;line-height:1.5}
+
+/* chapter heads */
+.chead{color:#fff;background:var(--teal)}
+.chead.st{background:var(--st)}
+.chead .num{font-size:15px;opacity:.85;margin-bottom:6px}
+.chead p{max-width:720px;font-size:19px;opacity:.95;margin:0}
+.chead .goals{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chead .goals span{background:rgba(255,255,255,.15);border-radius:999px;padding:4px 12px;font-size:14px}
+.part{background:var(--hot);color:#fff;text-align:center}
+.part h2{margin:0}.part p{margin:.4em auto 0;max-width:640px}
+
+/* layout helpers */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+figure{margin:1em 0}
+figure img{border-radius:14px}
+figcaption{font-size:13.5px;color:var(--mute);margin-top:6px;line-height:1.6}
+.note,.warn,.tip{border-radius:14px;padding:14px 18px;margin:1.2em 0}
+.note{background:var(--teal2)}.tip{background:var(--st2)}.warn{background:var(--hot2);border-inline-start:5px solid var(--hot)}
+.note b:first-child,.warn b:first-child,.tip b:first-child{display:block;margin-bottom:2px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.5vw,26px);margin:1.4em 0}
+.box h3{margin-top:0}
+.lab{font-size:14px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}
+th{font-weight:800}
+.scroll{overflow-x:auto}
+
+/* project card */
+.proj{border:2px solid var(--teal);border-radius:20px;overflow:hidden;margin:2em 0;background:var(--card)}
+.proj.st{border-color:var(--st)}
+.proj>header{background:var(--teal);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}
+.proj.st>header{background:var(--st)}
+.proj>header h3{margin:0;color:#fff}
+.proj>header span{font-size:14px;opacity:.9}
+.proj .in{padding:clamp(16px,2.5vw,26px)}
+.parts{display:flex;flex-wrap:wrap;gap:8px;margin:.4em 0 1em;padding:0;list-style:none}
+.parts li{background:var(--teal2);border-radius:999px;padding:3px 12px;font-size:14.5px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+ol.steps li::before{content:counter(s,persian);flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--teal);display:grid;place-items:center;font-weight:800;color:var(--teal);font-size:14px}
+ol.steps li.ok::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#fff}
+ol.steps li.ok{color:var(--mute)}
+.chal{background:var(--hot2);border-radius:14px;padding:14px 18px;margin-top:1em}
+.chal b{color:var(--hot)}
+
+/* practice + quiz */
+.prac{list-style:none;padding:0;margin:0}
+.prac li{padding:10px 0;border-bottom:1px solid var(--line)}
+details{margin-top:6px}
+summary{cursor:pointer;color:var(--teal);font-weight:600;min-height:32px}
+.quiz{background:var(--st2);border-radius:18px;padding:clamp(16px,2.5vw,26px);margin:2em 0}
+.quiz h3{margin-top:0}
+.q{margin:0 0 18px}
+.q p{font-weight:600;margin-bottom:8px}
+.q .opts{display:grid;gap:8px}
+.q button{font:16px Vazirmatn,sans-serif;text-align:right;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:46px}
+.q button:hover{border-color:var(--teal)}
+.q button.right{border-color:var(--ok);background:light-dark(#e3f6ec,#0f3322)}
+.q button.wrong{border-color:var(--bad);background:light-dark(#fde8e7,#3a1514)}
+.q .why{font-size:15px;margin-top:8px;color:var(--mute)}
+.score{font-weight:800}
+.done-row{display:flex;justify-content:center;padding:24px 16px 8px}
+.done-btn{font:600 17px Vazirmatn,sans-serif;padding:12px 24px;border-radius:999px;border:2px solid var(--teal);background:transparent;color:var(--teal);cursor:pointer;min-height:48px}
+.done-btn.on{background:var(--ok);border-color:var(--ok);color:#fff}
+
+/* interactive widgets */
+.widget{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:clamp(16px,2.5vw,24px);margin:1.6em 0}
+.widget>h3{margin-top:0;display:flex;gap:8px;align-items:center}
+.widget>h3::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--hot);flex:none}
+input[type=range]{width:100%;accent-color:var(--hot);min-height:36px}
+select,input[type=number],textarea{font:16px Vazirmatn,sans-serif;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+textarea{font-family:"JetBrains Mono",monospace;font-size:14.5px;width:100%;direction:ltr;text-align:left;line-height:1.6}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.big{font-size:clamp(28px,4vw,40px);font-weight:800;line-height:1.1}
+.stats{display:flex;flex-wrap:wrap;gap:18px 32px;margin:10px 0}
+.stats div span{display:block;font-size:13.5px;color:var(--mute)}
+
+.hot-wrap{position:relative;max-width:640px;margin:0 auto}
+.hot-wrap img{border-radius:14px}
+.hs{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid #fff;background:var(--hot);color:#fff;font:800 14px Vazirmatn,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.4);display:grid;place-items:center;padding:0}
+.hs.on{background:var(--st);transform:scale(1.15)}
+.hs-info{min-height:96px;background:var(--teal2);border-radius:14px;padding:12px 16px;margin-top:12px}
+.st .hs-info,.hs-info.st{background:var(--st2)}
+
+.led{width:54px;height:54px;border-radius:50%;background:#5a1d17;box-shadow:inset 0 -6px 10px rgba(0,0,0,.35);transition:background .05s,box-shadow .05s;flex:none}
+.led.lit{background:#ff3b2f;box-shadow:0 0 28px 8px rgba(255,59,47,.6),inset 0 -6px 10px rgba(0,0,0,.2)}
+.play{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px}
+@media(max-width:700px){.play{grid-template-columns:1fr}}
+.boardbox{background:#0d5b61;border-radius:16px;padding:18px;color:#d9f3f2;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;min-height:200px}
+.log{font:13.5px "JetBrains Mono",monospace;direction:ltr;text-align:left;background:#0e2326;color:#bfe;border-radius:10px;padding:8px 10px;height:90px;overflow:auto;width:100%}
+.err{color:var(--bad);font-size:14.5px;min-height:1.4em}
+
+.bands{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.bands label{display:flex;flex-direction:column;gap:4px;font-size:14px}
+.res{display:block;margin:10px auto;max-width:440px;width:100%;height:auto}
+
+.bb{width:100%;height:auto;display:block;touch-action:manipulation;direction:ltr}
+.bb circle{cursor:pointer}
+
+.wave{width:100%;height:120px;display:block}
+.bits{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;direction:ltr}
+.bits button{font:600 13px "JetBrains Mono",monospace;padding:0;min-height:40px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.bits button.one{background:var(--st);color:#fff;border-color:var(--st)}
+.bits button.pin5{outline:2px solid var(--hot)}
+.bits small{font:11px "JetBrains Mono",monospace;text-align:center;color:var(--mute)}
+@media(max-width:560px){.bits{grid-template-columns:repeat(8,minmax(0,1fr))}}
+
+.spec{display:grid;gap:14px}
+.spec .r b{display:block;font-size:15px;margin-bottom:4px}
+.spec .bar{display:flex;align-items:center;gap:8px;font-size:14px;margin:3px 0}
+.spec .bar i{display:block;height:16px;border-radius:4px;min-width:3px}
+.spec .bar .u{background:var(--teal)}.spec .bar .s{background:light-dark(var(--st),#5b8fe0)}
+.spec .bar em{font-style:normal;width:110px;flex:none;color:var(--mute)}
+
+.game{display:grid;place-items:center;gap:12px;background:var(--st);color:#fff;border-radius:18px;padding:24px;text-align:center}
+.game .led{width:80px;height:80px}
+.game .btn{min-width:180px}
+.simon{display:flex;gap:14px;justify-content:center}
+.simon button{width:76px;height:76px;border-radius:50%;border:4px solid rgba(255,255,255,.3);cursor:pointer;opacity:.45}
+.simon button.lit{opacity:1;box-shadow:0 0 26px 6px currentColor}
+
+.trouble button{margin:4px}
+.credits li{font-size:14.5px;margin-bottom:4px}
+footer{background:var(--st);color:#cfe0ff;text-align:center;font-size:14.5px}
+footer a{color:#fff}
+</style>
+</head>
+<body>
+
+<div id="prog"><i></i></div>
+<nav class="top" aria-label="فصل‌ها"><div class="in" id="nav">
+<a href="#start">شروع</a><a href="#ch1">۱ آشنایی</a><a href="#ch2">۲ برق</a><a href="#ch3">۳ خروجی</a><a href="#ch4">۴ ورودی</a><a href="#ch5">۵ آنالوگ</a><a href="#ch6">۶ PWM</a><a href="#ch7">۷ صدا و حرکت</a><a href="#ch8">۸ پروژهٔ بزرگ</a><a class="st" href="#ch9">۹ سلام STM32</a><a class="st" href="#ch10">۱۰ STM32 در Arduino IDE</a><a class="st" href="#ch11">۱۱ رجیسترها</a><a class="st" href="#ch12">۱۲ CubeIDE و HAL</a><a class="st" href="#ch13">۱۳ پروژهٔ پایانی</a><a href="#help">عیب‌یابی</a>
+</div></nav>
+
+<!-- COVER -->
+<header class="band cover" id="start">
+ <div>
+  <h1>از چشمک یک LED تا قلب یک تراشهٔ ۳۲ بیتی</h1>
+  <p>کتابی تعاملی برای دانش‌آموزان دبیرستان. اول با آردوینو مدار می‌بندیم و برنامه می‌نویسیم، بعد به سراغ STM32 می‌رویم؛ همان تراشه‌ای که در پهپادها، ابزارهای پزشکی و ماشین‌های امروزی کار می‌کند.</p>
+  <div class="row" style="margin-top:18px"><a class="btn hot" href="#ch1">شروع فصل ۱</a><a class="btn ghost" href="#kit">چه چیزهایی لازم دارم؟</a></div>
+  <p class="lab" style="color:#e0f5f5;margin-top:14px" id="progText">هنوز فصلی را تمام نکرده‌اید. هر فصل را که تمام کردید، دکمهٔ «این فصل را تمام کردم» را بزنید.</p>
+ </div>
+ <div class="pics">
+  <figure><img src="img/uno.jpg" alt="برد آردوینو Uno R3 از بالا" width="500" height="375"><figcaption>آردوینو Uno R3</figcaption></figure>
+  <figure><img src="img/nucleo.jpg" alt="برد STM32 Nucleo-F401RE از بالا" width="900" height="1008"><figcaption>STM32 Nucleo-F401RE</figcaption></figure>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap">
+  <div class="two">
+   <div class="prose">
+    <h2>این کتاب را چطور بخوانیم</h2>
+    <p>هر فصل یک ایدهٔ اصلی دارد. اول آن را با زبان ساده یاد می‌گیرید، بعد با یک <b>ابزار تعاملی</b> در همین صفحه با آن بازی می‌کنید، بعد یک <b>پروژهٔ واقعی</b> می‌سازید و در آخر با <b>تمرین</b> و <b>آزمونک</b> مطمئن می‌شوید که واقعاً یاد گرفته‌اید.</p>
+    <p>مراحل سیم‌کشی هر پروژه را می‌توانید یکی‌یکی تیک بزنید. کدها را با دکمهٔ Copy کپی کنید و در Arduino IDE بچسبانید. پیشرفت شما در همین مرورگر ذخیره می‌شود.</p>
+    <div class="warn"><b>ایمنی، همیشه اول</b>هیچ‌وقت برد را به برق شهر (۲۲۰ ولت) وصل نکنید. همهٔ پروژه‌های این کتاب با برق USB (۵ ولت) کار می‌کنند. قبل از تغییر سیم‌کشی، کابل USB را جدا کنید. اگر چیزی داغ شد یا بوی سوختگی آمد، فوراً کابل را بکشید.</div>
+   </div>
+   <div>
+    <h3 style="margin-top:0">نقشهٔ کتاب</h3>
+    <div class="map" id="map"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="kit" style="background:var(--teal2)">
+ <div class="wrap">
+  <h2>جعبه‌ابزار شما</h2>
+  <div class="two">
+   <figure style="margin:0"><img src="img/kit.jpg" alt="قطعات یک کیت آموزشی آردوینو: LEDهای رنگی، مقاومت‌ها، بردبورد، نمایشگر، سروو، موتور، باتری، کابل USB و دفترچهٔ پروژه" width="1100" height="825"><figcaption>محتویات کیت رسمی Arduino Starter Kit R4. لازم نیست دقیقاً همین کیت را بخرید؛ فهرست کنار عکس کافی است.</figcaption></figure>
+   <div>
+    <p>این‌ها را تیک بزنید تا ببینید چه چیزی کم دارید:</p>
+    <ul class="prac" id="shop"></ul>
+    <p class="lab">هر کیت «آردوینو استارتر» معمولی بیشتر این قطعات را دارد. برای بخش STM32 فقط یک برد Nucleo لازم است.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- PART 1 -->
+<section class="band part"><h2>بخش اول: آردوینو</h2><p>هشت فصل، از روشن کردن اولین LED تا ساختن یک بازی حافظه با نور و صدا.</p></section>
+
+<!-- CH1 -->
+<section id="ch1" data-ch="ch1">
+<div class="band chead"><div class="wrap">
+ <div class="num">فصل ۱</div><h2>با آردوینو آشنا شوید</h2>
+ <p>آردوینو یک کامپیوتر کوچک است که به جای صفحه‌نمایش و کیبورد، با پایه‌هایش با دنیای واقعی حرف می‌زند: چراغ روشن می‌کند، دکمه می‌خواند، موتور می‌چرخاند.</p>
+ <div class="goals"><span>اجزای برد را بشناسید</span><span>Arduino IDE را نصب کنید</span><span>اولین برنامه را بفرستید</span></div>
+</div></div>
+<div class="band"><div class="wrap">
+ <div class="two">
+  <div class="prose">
+   <h3 style="margin-top:0">میکروکنترلر چیست؟</h3>
+   <p>در ماشین لباسشویی، کنترل تلویزیون، اسباب‌بازی‌های سخنگو و حتی مسواک برقی، یک تراشهٔ کوچک هست که برنامهٔ ساده‌ای را بارها و بارها اجرا می‌کند. به آن <b>میکروکنترلر</b> می‌گوییم. پردازنده، حافظه و پایه‌های ورودی و خروجی همه داخل یک تراشه است.</p>
+   <p>قلب آردوینو Uno R3 تراشهٔ <code>ATmega328P</code> است: پردازنده‌ای ۸ بیتی با سرعت ۱۶ مگاهرتز، ۳۲ کیلوبایت حافظهٔ برنامه و فقط ۲ کیلوبایت رم. کم به نظر می‌رسد، ولی برای همهٔ پروژه‌های بخش اول کاملاً کافی است.</p>
+   <p>برد آردوینو کار با این تراشه را آسان می‌کند: درگاه USB برای برنامه‌ریزی، تنظیم‌کنندهٔ ولتاژ، کریستال ساعت و پایه‌هایی با برچسب‌های خوانا.</p>
+   <div class="note"><b>Uno R3 یا Uno R4؟</b>اگر Uno R4 (Minima یا WiFi) دارید، همهٔ کدهای این کتاب روی آن هم کار می‌کنند. فقط یک فرق مهم هست: هر پایهٔ R4 حداکثر ۸ میلی‌آمپر جریان می‌دهد، پس برای LED مقاومت بزرگ‌تری می‌گذاریم (در فصل ۲ می‌بینید).</div>
+  </div>
+  <div class="widget">
+   <h3>روی نقطه‌ها بزنید</h3>
+   <div class="hot-wrap" id="hsUno"><img src="img/uno.jpg" alt="برد آردوینو Uno R3 با نقطه‌های قابل کلیک روی اجزای آن" width="500" height="375"></div>
+   <div class="hs-info" id="hsUnoInfo" aria-live="polite">روی هر نقطهٔ نارنجی بزنید تا بفهمید آن قسمت برد چه کاری می‌کند.</div>
+  </div>
+ </div>
+
+ <div class="prose">
+  <h3>نصب Arduino IDE</h3>
+  <ol>
+   <li>به سایت <a href="https://www.arduino.cc/en/software">arduino.cc/en/software</a> بروید و نسخهٔ ۲ نرم‌افزار Arduino IDE را برای سیستم‌عامل خود دانلود و نصب کنید.</li>
+   <li>برد را با کابل USB به کامپیوتر وصل کنید. چراغ <b>ON</b> روی برد روشن می‌شود.</li>
+   <li>در بالای پنجرهٔ IDE، از منوی کشویی برد، <b>Arduino Uno</b> و درگاه (پورت) آن را انتخاب کنید. اگر R4 دارید و IDE پیشنهاد نصب بستهٔ برد را داد، قبول کنید.</li>
+  </ol>
+  <h3>اولین برنامه: چشمک‌زن</h3>
+  <p>به برنامه‌های آردوینو «اسکچ» می‌گویند. هر اسکچ دو تابع اصلی دارد: <code>setup()</code> یک بار در ابتدا اجرا می‌شود، و <code>loop()</code> بعد از آن تا ابد تکرار می‌شود. این برنامه را در IDE بنویسید و دکمهٔ Upload (فلش به راست) را بزنید:</p>
+ </div>
+ <div class="code" data-code="blink"></div>
+ <div class="prose">
+  <p>چراغ کوچک <b>L</b> روی برد باید هر یک ثانیه روشن و خاموش شود. تبریک! اولین برنامهٔ شما روی یک سخت‌افزار واقعی اجرا شد. <code>LED_BUILTIN</code> اسم پایه‌ای است که آن چراغ به آن وصل است؛ روی Uno این پایهٔ ۱۳ است.</p>
+ </div>
+
+ <div class="widget" id="blinkPlay">
+  <h3>زمین بازی چشمک‌زن</h3>
+  <p>این یک شبیه‌ساز کوچک است. داخل <code>loop</code> را تغییر دهید (مثلاً عددهای <code>delay</code> را) و «اجرا» را بزنید. فقط دستورهای <code>digitalWrite(13, HIGH/LOW);</code> و <code>delay(عدد);</code> را می‌فهمد.</p>
+  <div class="play">
+   <div><label class="lab" for="blinkCode">بدنهٔ loop()</label><textarea id="blinkCode" rows="7" spellcheck="false">digitalWrite(13, HIGH);
+delay(1000);
+digitalWrite(13, LOW);
+delay(1000);</textarea>
+   <div class="row" style="margin-top:8px"><button class="btn teal" id="blinkRun">اجرا</button><button class="btn line" id="blinkStop">توقف</button><button class="btn line" id="blinkSOS">نمونه: SOS</button></div>
+   <div class="err" id="blinkErr" aria-live="polite"></div></div>
+   <div class="boardbox"><div class="led" id="blinkLed" aria-label="LED شبیه‌سازی شده"></div><span>پایهٔ ۱۳</span><div class="log" id="blinkLog" aria-live="off"></div></div>
+  </div>
+ </div>
+
+ <h3>تمرین</h3>
+ <ul class="prac">
+  <li>LED را طوری تنظیم کنید که ۱۰۰ میلی‌ثانیه روشن و ۹۰۰ میلی‌ثانیه خاموش باشد. حس یک «فلاش» را دارد.</li>
+  <li>اگر <code>delay</code> را ۱۰ میلی‌ثانیه کنید چه می‌بینید؟ چرا؟<details><summary>جواب</summary>LED آن‌قدر سریع چشمک می‌زند که چشم ما آن را نیمه‌روشن و ثابت می‌بیند. این همان ایدهٔ PWM است که در فصل ۶ می‌بینیم.</details></li>
+  <li>با چشمک‌ها کلمهٔ SOS را به کد مورس بفرستید: سه کوتاه، سه بلند، سه کوتاه.</li>
+ </ul>
+ <div class="quiz" data-quiz="ch1"></div>
+</div></div>
+<div class="done-row"><button class="done-btn" data-done="ch1">این فصل را تمام کردم</button></div>
+</section>
+
+<!-- CH2 -->
+<section id="ch2" data-ch="ch2">
+<div class="band chead"><div class="wrap">
+ <div class="num">فصل ۲</div><h2>برق در ده دقیقه</h2>
+ <p>قبل از بستن مدار باید سه کلمه را بفهمیم: ولتاژ، جریان و مقاومت. خبر خوب اینکه با یک مثال آبی، هر سه ساده‌اند.</p>
+ <div class="goals"><span>قانون اهم</span><span>کد رنگی مقاومت</span><span>بردبورد</span></div>
+</div></div>
+<div class="band"><div class="wrap">
+ <div class="prose">
+  <h3 style="margin-top:0">مثال لوله‌های آب</h3>
+  <p><b>ولتاژ</b> (V، واحد ولت) مثل فشار آب است؛ چیزی که آب را هل می‌دهد. <b>جریان</b> (I، واحد آمپر) مقدار آبی است که در هر ثانیه از لوله رد می‌شود. <b>مقاومت</b> (R، واحد اهم Ω) مثل باریک بودن لوله است؛ هرچه باریک‌تر، آب کمتری رد می‌شود.</p>
+  <p>این سه با یک رابطهٔ ساده به هم وصل‌اند که به آن <b>قانون اهم</b> می‌گوییم:</p>
+  <p class="big ltr" style="text-align:center">V = I × R</p>
+  <p>یعنی اگر ولتاژ و مقاومت را بدانیم، جریان را حساب می‌کنیم: <code>I = V / R</code>.</p>
+  <h3>چرا LED مقاومت لازم دارد؟</h3>
+  <p>LED برخلاف لامپ، جلوی جریان را خودش نمی‌گیرد. اگر مستقیم به ۵ ولت وصلش کنید، جریان آن‌قدر زیاد می‌شود که LED (و شاید پایهٔ آردوینو) می‌سوزد. برای همین همیشه یک مقاومت با آن سری می‌کنیم.</p>
+  <p>هر LED یک «افت ولتاژ» دارد: حدود ۲ ولت برای قرمز و زرد، و حدود ۳ ولت برای آبی و سفید. بقیهٔ ولتاژ روی مقاومت می‌افتد. پس:</p>
+  <p class="ltr" style="text-align:center;font-size:19px">R = (V<sub>supply</sub> − V<sub>LED</sub>) / I</p>
+  <p>LED پایهٔ بلندی دارد به اسم <b>آند</b> (+) و پایهٔ کوتاهی به اسم <b>کاتد</b> (−). لبهٔ بدنهٔ LED هم سمت کاتد صاف است. اگر برعکس وصلش کنید، فقط روشن نمی‌شود و آسیبی نمی‌بیند.</p>
+ </div>
+
+ <div class="widget" id="ohm">
+  <h3>ماشین‌حساب مقاومت LED</h3>
+  <div class="two">
+   <div>
+    <label class="lab" for="ohmV">ولتاژ منبع</label>
+    <select id="ohmV"><option value="5">۵ ولت (Uno)</option><option value="3.3">۳٫۳ ولت (STM32)</option></select>
+    <label class="lab" for="ohmC" style="display:block;margin-top:10px">رنگ LED</label>
+    <select id="ohmC"><option value="2">قرمز (حدود ۲ ولت)</option><option value="2.1">زرد (حدود ۲٫۱ ولت)</option><option value="2.2">سبز معمولی (حدود ۲٫۲ ولت)</option><option value="3">آبی یا سفید (حدود ۳ ولت)</option></select>
+    <label class="lab" for="ohmI" style="display:block;margin-top:10px">جریان دلخواه: <b id="ohmIv"></b> میلی‌آمپر</label>
+    <input type="range" id="ohmI" min="2" max="20" step="1" value="8">
+   </div>
+   <div>
+    <div class="stats"><div><span>مقاومت حساب‌شده</span><b class="big" id="ohmR"></b></div><div><span>نزدیک‌ترین مقدار استاندارد بالاتر</span><b class="big" id="ohmStd"></b></div></div>
+    <p id="ohmMsg" style="margin:0"></p>
+   </div>
+  </div>
+ </div>
+
+ <div class="two">
+  <figure><img src="img/resistors.jpg" alt="ردیف مقاومت‌ها روی نوار کاغذی با نوارهای رنگی" width="825" height="190"><figcaption>مقاومت‌ها رنگ‌هایی دارند که مقدارشان را نشان می‌دهد.</figcaption></figure>
+  <figure><img src="img/leds.jpg" alt="LEDهای زرد، آبی، سبز و قرمز" width="240" height="460" style="max-height:260px;width:auto;margin:auto"><figcaption>پایهٔ بلند LED آند (+) است.</figcaption></figure>
+ </div>
+
+ <div class="widget" id="rcc">
+  <h3>رمزگشای کد رنگی مقاومت</h3>
+  <p>مقاومت‌های چهار نواری را از سمتی بخوانید که نوار طلایی یا نقره‌ای (تلرانس) <b>آخر</b> باشد. دو نوار اول دو رقم‌اند، نوار سوم تعداد صفرها.</p>
+  <svg class="res" id="rccSvg" viewBox="0 0 440 110" role="img" aria-label="تصویر مقاومت با نوارهای رنگی"></svg>
+  <div class="bands" id="rccSel"></div>
+  <p class="big" id="rccOut" style="text-align:center"></p>
+  <div class="row" style="justify-content:center"><span class="lab">امتحان کنید:</span><button class="btn line" data-r="220">۲۲۰ Ω</button><button class="btn line" data-r="330">۳۳۰ Ω</button><button class="btn line" data-r="1000">۱ کیلو</button><button class="btn line" data-r="10000">۱۰ کیلو</button></div>
+ </div>
+
+ <div class="prose">
+  <h3>بردبورد: مدار بدون لحیم</h3>
+  <p>بردبورد پر از سوراخ است و زیر سوراخ‌ها نوارهای فلزی هست که بعضی سوراخ‌ها را به هم وصل می‌کند. فهمیدن اینکه کدام سوراخ‌ها به هم وصل‌اند، نصف مهارت مدار بستن است.</p>
+ </div>
+ <div class="two">
+  <figure><img src="img/breadboard.jpg" alt="یک بردبورد کوچک ۴۰۰ سوراخه" width="900" height="600"><figcaption>بردبورد ۴۰۰ سوراخه. ردیف‌های قرمز و آبی کناری، خط‌های تغذیه‌اند.</figcaption></figure>
+  <figure><img src="img/bbinside.jpg" alt="بردبورد با خطوط سبز رنگ که نشان می‌دهد کدام سوراخ‌ها به هم متصل‌اند" width="500" height="375"><figcaption>خطوط سبز نشان می‌دهند کدام سوراخ‌ها زیر بردبورد به هم وصل‌اند: ستون‌های پنج‌تایی در وسط، و خط‌های بلند در کناره‌ها.</figcaption></figure>
+ </div>
+ <div class="widget">
+  <h3>کاوشگر بردبورد</h3>
+  <p>روی هر سوراخ بزنید. همهٔ سوراخ‌هایی که به آن وصل‌اند روشن می‌شوند.</p>
+  <div class="scroll"><svg class="bb" id="bb" viewBox="0 0 640 260" role="img" aria-label="بردبورد تعاملی"></svg></div>
+  <p class="lab" id="bbInfo" aria-live="polite">هنوز سوراخی انتخاب نشده.</p>
+ </div>
+ <div class="warn"><b>یک دام رایج</b>در بعضی بردبوردهای بزرگ، خط‌های تغذیهٔ کناری در وسط بردبورد قطع می‌شوند. اگر مداری در نیمهٔ دوم کار نکرد، با یک سیم دو نیمهٔ خط تغذیه را به هم وصل کنید.</div>
+
+ <h3>تمرین</h3>
+ <ul class="prac">
+  <li>یک LED آبی را با ۵ ولت و جریان ۱۰ میلی‌آمپر روشن می‌کنیم. چه مقاومتی لازم است؟<details><summary>جواب</summary>(۵ − ۳) ÷ ۰٫۰۱ = ۲۰۰ اهم. نزدیک‌ترین مقدار استاندارد بالاتر ۲۲۰ اهم است.</details></li>
+  <li>نوارهای مقاومتی قهوه‌ای، سیاه، نارنجی‌اند. مقدارش چند است؟<details><summary>جواب</summary>۱، ۰ و سه صفر: ۱۰٬۰۰۰ اهم یعنی ۱۰ کیلواهم.</details></li>
+  <li>دو پایهٔ یک LED را در دو سوراخ از یک ستون پنج‌تایی گذاشته‌ایم. چرا روشن نمی‌شود؟<details><summary>جواب</summary>چون آن دو سوراخ به هم وصل‌اند و LED اتصال کوتاه شده؛ جریان از کنار LED رد می‌شود. هر پایه باید در یک ستون جدا باشد.</details></li>
+ </ul>
+ <div class="quiz" data-quiz="ch2"></div>
+</div></div>
+<div class="done-row"><button class="done-btn" data-done="ch2">این فصل را تمام کردم</button></div>
+</section>
+
+<!-- CH3 -->
+<section id="ch3" data-ch="ch3">
+<div class="band chead"><div class="wrap">
+ <div class="num">فصل ۳</div><h2>خروجی دیجیتال: چراغ راهنمایی</h2>
+ <p>دیجیتال یعنی فقط دو حالت: روشن یا خاموش، HIGH یا LOW، ۵ ولت یا ۰ ولت. با همین دو حالت می‌شود چیزهای جالبی ساخت.</p>
+ <div class="goals"><span>pinMode و digitalWrite</span><span>مدار LED روی بردبورد</span><span>متغیر و تابع</span></div>
+</div></div>
+<div class="band"><div class="wrap">
+ <div class="prose">
+  <p>هر پایهٔ دیجیتال آردوینو را می‌شود <b>خروجی</b> کرد. وقتی می‌نویسیم <code>digitalWrite(8, HIGH)</code>، آردوینو پایهٔ ۸ را به ۵ ولت وصل می‌کند و جریان از آن پایه، از مقاومت و LED می‌گذرد و به GND (زمین، ۰ ولت) برمی‌گردد. این مسیر بسته را <b>مدار</b> می‌گوییم.</p>
+  <p>قبل از استفاده باید به آردوینو بگوییم پایه خروجی است: <code>pinMode(8, OUTPUT)</code>. این کار را در <code>setup()</code> انجام می‌دهیم.</p>
+ </div>
+ <article class="proj">
+  <header><h3>پروژهٔ ۱: چراغ راهنمایی</h3><span>حدود ۳۰ دقیقه · آسان</span></header>
+  <div class="in">
+   <ul class="parts"><li>۱ LED قرمز</li><li>۱ LED زرد</li><li>۱ LED سبز</li><li>۳ مقاومت ۳۳۰ Ω (روی R4: ۱ کیلو)</li><li>بردبورد</li><li>۴ سیم جامپر</li></ul>
+   <div class="two">
+    <div>
+     <p class="lab">مراحل سیم‌کشی (روی هر مرحله بزنید تا تیک بخورد):</p>
+     <ol class="steps" data-steps="p1">
+      <li>کابل USB را جدا کنید.</li>
+      <li>یک سیم از پایهٔ GND آردوینو به خط آبی (−) بردبورد بکشید.</li>
+      <li>سه LED را روی بردبورد بگذارید؛ هر پایه در یک ستون جدا. پایهٔ بلند (آند) سمت راست.</li>
+      <li>پایهٔ کوتاه هر LED را با یک مقاومت به خط آبی (GND) وصل کنید.</li>
+      <li>آند LED قرمز را با سیم به پایهٔ ۱۰، زرد را به ۹ و سبز را به ۸ وصل کنید.</li>
+      <li>یک بار دیگر همه چیز را چک کنید، بعد USB را وصل کنید و کد را بفرستید.</li>
+     </ol>
+    </div>
+    <figure style="margin:0"><img src="img/wires.jpg" alt="چند سیم جامپر رنگی نر به نر" width="900" height="601"><figcaption>سیم جامپر نر به نر. عادت خوب: سیم سیاه برای GND، قرمز برای ۵ ولت.</figcaption></figure>
+   </div>
+   <div class="code" data-code="traffic"></div>
+   <p>به <code>const byte RED = 10;</code> دقت کنید. به جای اینکه همه جا عدد ۱۰ بنویسیم، یک اسم معنی‌دار گذاشته‌ایم. اگر بعداً LED را به پایهٔ دیگری بردید، فقط یک خط را عوض می‌کنید.</p>
+   <div class="chal"><b>چالش:</b> یک دکمهٔ عابر پیاده اضافه کنید (بعد از فصل ۴)، یا حالت «شب» بسازید که فقط زرد چشمک بزند.</div>
+  </div>
+ </article>
+ <h3>تمرین</h3>
+ <ul class="prac">
+  <li>تابعی به اسم <code>blinkAll(int times)</code> بنویسید که هر سه LED را با هم چند بار چشمک بزند.</li>
+  <li>یک «چراغ تعقیب» بسازید: نور مثل نوار LED از قرمز به سبز و برعکس حرکت کند.</li>
+  <li>اشکال‌یابی: این کد کامپایل می‌شود ولی LED روشن نمی‌شود. چرا؟<div class="code" data-code="bug1"></div><details><summary>جواب</summary><code>pinMode</code> فراموش شده. بدون آن پایه هنوز ورودی است و <code>digitalWrite(HIGH)</code> فقط مقاومت بالاکش داخلی را روشن می‌کند؛ LED خیلی کم‌نور یا خاموش می‌ماند.</details></li>
+ </ul>
+ <div class="quiz" data-quiz="ch3"></div>
+</div></div>
+<div class="done-row"><button class="done-btn" data-done="ch3">این فصل را تمام کردم</button></div>
+</section>
+
+<!-- CH4 -->
+<section id="ch4" data-ch="ch4">
+<div class="band chead"><div class="wrap">
+ <div class="num">فصل ۴</div><h2>ورودی دیجیتال: دکمه و بازی سرعت عمل</h2>
+ <p>حالا آردوینو گوش می‌دهد. یک دکمهٔ ساده، اولین حسگر شماست.</p>
+ <div class="goals"><span>digitalRead</span><span>مقاومت بالاکش (Pull-up)</span><span>لرزش دکمه و millis()</span></div>
+</div></div>
+<div class="band"><div class="wrap">
+ <div class="prose">
+  <h3 style="margin-top:0">مشکل «پایهٔ معلق»</h3>
+  <p>اگر پایه‌ای را ورودی کنیم و به هیچ چیز وصل نباشد، مقدارش معلوم نیست؛ مثل آنتن نویز می‌گیرد و گاهی HIGH و گاهی LOW می‌خواند. راه‌حل، مقاومتی است که پایه را در حالت عادی به ۵ ولت «بکشد». به آن <b>مقاومت بالاکش</b> می‌گوییم.</p>
+  <p>آردوینو این مقاومت را خودش داخل تراشه دارد. کافی است بنویسیم <code>pinMode(2, INPUT_PULLUP)</code> و دکمه را بین پایهٔ ۲ و GND بگذاریم:</p>
+  <ul><li>دکمه رها: پایه از طریق مقاومت داخلی به ۵ ولت وصل است، پس <b>HIGH</b> می‌خوانیم.</li><li>دکمه فشرده: پایه مستقیم به GND وصل می‌شود، پس <b>LOW</b> می‌خوانیم.</li></ul>
+  <p>بله، برعکس به نظر می‌رسد: <b>فشرده یعنی LOW</b>. این را به خاطر بسپارید؛ در STM32 هم همین را می‌بینیم.</p>
+ </div>
+ <div class="widget" id="pull">
+  <h3>آزمایش بالاکش</h3>
+  <div class="two">
+   <svg viewBox="0 0 300 220" style="width:100%;max-width:340px;direction:ltr" role="img" aria-label="مدار دکمه با مقاومت بالاکش">
+    <text x="150" y="18" text-anchor="middle" fill="currentColor" font-size="14">5V</text>
+    <line x1="150" y1="24" x2="150" y2="44" stroke="currentColor" stroke-width="3"/>
+    <rect x="138" y="44" width="24" height="50" rx="4" fill="none" stroke="var(--teal)" stroke-width="3" id="pullR"/>
+    <text x="172" y="74" fill="currentColor" font-size="12">pull-up</text>
+    <line x1="150" y1="94" x2="150" y2="120" stroke="currentColor" stroke-width="3"/>
+    <circle cx="150" cy="120" r="5" fill="var(--hot)"/>
+    <line x1="150" y1="120" x2="60" y2="120" stroke="currentColor" stroke-width="3"/>
+    <text x="10" y="116" fill="currentColor" font-size="13">pin 2</text>
+    <line x1="150" y1="120" x2="150" y2="150" stroke="currentColor" stroke-width="3"/>
+    <line id="pullSw" x1="150" y1="150" x2="180" y2="172" stroke="var(--hot)" stroke-width="4" stroke-linecap="round"/>
+    <line x1="150" y1="180" x2="150" y2="200" stroke="currentColor" stroke-width="3"/>
+    <text x="150" y="216" text-anchor="middle" fill="currentColor" font-size="14">GND</text>
+   </svg>
+   <div>
+    <button class="btn hot" id="pullBtn" style="min-width:200px">دکمه را نگه دارید</button>
+    <div class="stats"><div><span>digitalRead(2)</span><b class="big ltr" id="pullVal">HIGH</b></div></div>
+    <p id="pullTxt" style="margin:0">دکمه رها است؛ مقاومت پایه را به ۵ ولت می‌کشد.</p>
+   </div>
+  </div>
+ </div>
+ <div class="prose">
+  <h3>لرزش دکمه</h3>
+  <p>تیغه‌های فلزی داخل دکمه وقتی به هم می‌خورند، چند میلی‌ثانیه «می‌لرزند». آردوینو آن‌قدر سریع است که این لرزش را چند فشار جدا می‌بیند. ساده‌ترین راه‌حل این است که بعد از دیدن هر تغییر، کمی صبر کنیم:</p>
+ </div>
+ <div class="code" data-code="toggle"></div>
+ <article class="proj">
+  <header><h3>پروژهٔ ۲: بازی سرعت عمل</h3><span>حدود ۴۵ دقیقه · متوسط</span></header>
+  <div class="in">
+   <p>LED در یک لحظهٔ تصادفی روشن می‌شود. هرچه سریع‌تر دکمه را بزنید! زمان واکنش شما در Serial Monitor نمایش داده می‌شود. اگر زودتر از روشن شدن LED دکمه را بزنید، جریمه می‌شوید.</p>
+   <ul class="parts"><li>۱ LED</li><li>۱ مقاومت برای LED</li><li>۱ دکمهٔ فشاری</li><li>بردبورد و سیم</li></ul>
+   <ol class="steps" data-steps="p2">
+    <li>LED و مقاومتش را مثل فصل ۳ به پایهٔ ۸ وصل کنید.</li>
+    <li>دکمه را روی شیار وسط بردبورد بگذارید تا پایه‌هایش در دو نیمه باشند.</li>
+    <li>یک پایهٔ دکمه را به پایهٔ ۲ آردوینو و پایهٔ قطری مقابلش را به GND وصل کنید. مقاومت لازم نیست؛ از INPUT_PULLUP استفاده می‌کنیم.</li>
+    <li>کد را بفرستید و Serial Monitor را با سرعت 9600 باز کنید.</li>
+   </ol>
+   <div class="code" data-code="reaction"></div>
+   <p><code>millis()</code> تعداد میلی‌ثانیه‌هایی است که از روشن شدن برد گذشته. با کم کردن دو زمان از هم، فاصلهٔ آن‌ها را به دست می‌آوریم. چرا <code>millis() - start &lt; wait</code> و نه <code>millis() &lt; start + wait</code>؟ چون اولی حتی وقتی شمارنده بعد از حدود ۴۹ روز از صفر شروع کند، درست کار می‌کند.</p>
+   <div class="widget" style="margin-bottom:0">
+    <h3>اول اینجا تمرین کنید</h3>
+    <div class="game" id="rg">
+     <div class="led" id="rgLed"></div>
+     <button class="btn hot" id="rgBtn">شروع</button>
+     <div id="rgMsg" aria-live="polite">«شروع» را بزنید، بعد هر وقت چراغ قرمز روشن شد همان دکمه را بزنید.</div>
+     <div class="lab" style="color:#cfe0ff" id="rgBest"></div>
+    </div>
+   </div>
+   <div class="chal"><b>چالش:</b> بازی را دو نفره کنید: دو دکمه، دو LED، و هر کس زودتر زد برنده است.</div>
+  </div>
+ </article>
+ <div class="quiz" data-quiz="ch4"></div>
+</div></div>
+<div class="done-row"><button class="done-btn" data-done="ch4">این فصل را تمام کردم</button></div>
+</section>
+
+<!-- CH5 -->
+<section id="ch5" data-ch="ch5">
+<div class="band chead"><div class="wrap">
+ <div class="num">فصل ۵</div><h2>ورودی آنالوگ: پیچ تنظیم و چراغ خواب</h2>
+ <p>دنیای واقعی فقط روشن و خاموش نیست. نور، دما و صدا مقدارهای پیوسته دارند. آردوینو با مبدل آنالوگ به دیجیتال (ADC) آن‌ها را به عدد تبدیل می‌کند.</p>
+ <div class="goals"><span>analogRead</span><span>Serial Monitor</span><span>map() و مقسم ولتاژ</span></div>
+</div></div>
+<div class="band"><div class="wrap">
+ <div class="two">
+  <div class="prose">
+   <p>پایه‌های A0 تا A5 ولتاژ بین ۰ تا ۵ ولت را می‌خوانند و آن را به عددی بین <b>۰ تا ۱۰۲۳</b> تبدیل می‌کنند. چرا ۱۰۲۳؟ چون ADC آردوینو ۱۰ بیتی است و ۲ به توان ۱۰ می‌شود ۱۰۲۴ حالت.</p>
+   <p><b>پتانسیومتر</b> یک مقاومت با پیچ تنظیم است. دو پایهٔ کناری را به ۵ ولت و GND می‌دهیم و پایهٔ وسط، بسته به چرخش پیچ، ولتاژی بین ۰ تا ۵ ولت می‌دهد.</p>
+   <p>برای دیدن عددها از <b>Serial Monitor</b> استفاده می‌کنیم: آردوینو با <code>Serial.println()</code> متن را از طریق USB برای کامپیوتر می‌فرستد. ابزار Serial Plotter در همان منوی Tools، عددها را به شکل نمودار زنده نشان می‌دهد.</p>
+  </div>
+  <figure style="margin:0"><img src="img/ldr.jpg" alt="ده‌ها مقاومت نوری (LDR) با سطح مارپیچ نارنجی روی بردبورد" width="900" height="421"><figcaption>مقاومت نوری (LDR): هرچه نور بیشتر، مقاومتش کمتر.</figcaption></figure>
+ </div>
+ <div class="code" data-code="pot"></div>
+
+ <div class="widget" id="adc">
+  <h3>پیچ را بچرخانید</h3>
+  <div class="row" role="radiogroup" aria-label="برد"><label><input type="radio" name="adcB" id="adcU" value="u" checked> Arduino Uno (۱۰ بیت، ۵ ولت)</label><label><input type="radio" name="adcB" id="adcS" value="s"> STM32 (۱۲ بیت، ۳٫۳ ولت)</label></div>
+  <label class="lab" for="adcK">چرخش پتانسیومتر</label>
+  <input type="range" id="adcK" min="0" max="1000" value="620">
+  <div class="stats"><div><span>ولتاژ پایهٔ A0</span><b class="big ltr" id="adcV"></b></div><div><span>analogRead(A0)</span><b class="big ltr" id="adcR"></b></div><div><span>map(... , 0, 255)</span><b class="big ltr" id="adcM"></b></div><div><span>روشنایی LED</span><div class="led" id="adcL" style="width:44px;height:44px"></div></div></div>
+ </div>
+
+ <article class="proj">
+  <header><h3>پروژهٔ ۳: چراغ خواب خودکار</h3><span>حدود ۳۰ دقیقه · آسان</span></header>
+  <div class="in">
+   <p>وقتی اتاق تاریک شد، LED خودش روشن می‌شود. حسگر ما یک مقاومت نوری است.</p>
+   <ul class="parts"><li>۱ مقاومت نوری (LDR)</li><li>۱ مقاومت ۱۰ کیلو</li><li>۱ LED و مقاومتش</li><li>سیم</li></ul>
+   <p>آردوینو مقاومت را مستقیم نمی‌خواند، فقط ولتاژ می‌خواند. پس LDR و مقاومت ۱۰ کیلو را پشت سر هم می‌گذاریم تا یک <b>مقسم ولتاژ</b> بسازیم: ولتاژ نقطهٔ وسط با تغییر نور تغییر می‌کند.</p>
+   <ol class="steps" data-steps="p3">
+    <li>یک پایهٔ LDR را به 5V وصل کنید.</li>
+    <li>پایهٔ دیگر LDR را به یک ستون خالی ببرید؛ این «نقطهٔ وسط» است.</li>
+    <li>از نقطهٔ وسط، مقاومت ۱۰ کیلو را به GND بگذارید.</li>
+    <li>نقطهٔ وسط را با سیم به A0 وصل کنید.</li>
+    <li>LED و مقاومتش را به پایهٔ ۹ وصل کنید.</li>
+    <li>اول با Serial Monitor عدد نور و تاریکی اتاق را ببینید، بعد عدد آستانه را در کد تنظیم کنید.</li>
+   </ol>
+   <div class="code" data-code="night"></div>
+   <div class="chal"><b>چالش:</b> وقتی نور دقیقاً نزدیک آستانه است، LED دائم خاموش و روشن می‌شود. با دو آستانه (مثلاً روشن زیر ۳۰۰، خاموش بالای ۳۵۰) این لرزش را از بین ببرید. به این ترفند «هیسترزیس» می‌گویند.</div>
+  </div>
+ </article>
+ <h3>تمرین</h3>
+ <ul class="prac">
+  <li>اگر <code>analogRead</code> عدد ۵۱۲ بدهد، ولتاژ تقریباً چقدر است؟<details><summary>جواب</summary>۵۱۲ × ۵ ÷ ۱۰۲۳ ≈ ۲٫۵ ولت؛ نصف راه.</details></li>
+  <li>با پتانسیومتر سرعت چشمک زدن LED را کنترل کنید: <code>delay(analogRead(A0))</code>.</li>
+  <li>چرا جای LDR و مقاومت ۱۰ کیلو را عوض کنیم، منطق کد برعکس می‌شود؟<details><summary>جواب</summary>چون حالا LDR سمت GND است؛ نور بیشتر، مقاومت پایین‌تر و ولتاژ وسط کمتر می‌شود. پس در نور زیاد عدد کم می‌خوانیم.</details></li>
+ </ul>
+ <div class="quiz" data-quiz="ch5"></div>
+</div></div>
+<div class="done-row"><button class="done-btn" data-done="ch5">این فصل را تمام کردم</button></div>
+</section>
+
+<!-- CH6 -->
+<section id="ch6" data-ch="ch6">
+<div class="band chead"><div class="wrap">
+ <div class="num">فصل ۶</div><h2>PWM: نیمه‌روشن با یک ترفند</h2>
+ <p>آردوینو Uno نمی‌تواند ۲٫۵ ولت واقعی بسازد. ولی می‌تواند آن‌قدر سریع روشن و خاموش کند که نتیجه، «نیمه‌روشن» به نظر برسد.</p>
+ <div class="goals"><span>analogWrite</span><span>چرخهٔ کار (Duty cycle)</span><span>کم و زیاد شدن نرم نور</span></div>
+</div></div>
+<div class="band"><div class="wrap">
+ <div class="prose">
+  <p><b>PWM</b> یعنی مدولاسیون پهنای پالس. پایه در هر ثانیه صدها بار روشن و خاموش می‌شود. درصدی از زمان که پایه روشن است را <b>چرخهٔ کار</b> می‌گوییم. با ۲۵٪ چرخهٔ کار، LED حدود یک‌چهارم توانش را می‌گیرد و کم‌نور به نظر می‌رسد.</p>
+  <p>در آردوینو <code>analogWrite(pin, value)</code> عددی بین ۰ تا ۲۵۵ می‌گیرد. ۰ یعنی همیشه خاموش و ۲۵۵ یعنی همیشه روشن. فقط پایه‌هایی که کنارشان علامت <b>~</b> دارند PWM دارند: در Uno پایه‌های 3، 5، 6، 9، 10 و 11.</p>
+ </div>
+ <div class="widget" id="pwm">
+  <h3>آزمایشگاه PWM</h3>
+  <label class="lab" for="pwmS">analogWrite(9, <b class="ltr" id="pwmN"></b>)</label>
+  <input type="range" id="pwmS" min="0" max="255" value="64">
+  <div class="two" style="align-items:center">
+   <svg class="wave" id="pwmW" viewBox="0 0 400 120" preserveAspectRatio="none" role="img" aria-label="شکل موج PWM"></svg>
+   <div class="row" style="gap:20px"><div class="led" id="pwmL"></div><div class="stats"><div><span>چرخهٔ کار</span><b class="big" id="pwmD"></b></div><div><span>ولتاژ میانگین</span><b class="big ltr" id="pwmV"></b></div></div></div>
+  </div>
+ </div>
+ <div class="code" data-code="fade"></div>
+ <div class="prose"><p>این کد یک «نفس کشیدن» نرم برای LED می‌سازد. حلقهٔ <code>for</code> متغیر <code>b</code> را از ۰ تا ۲۵۵ بالا می‌برد و بعد پایین می‌آورد.</p>
+ <div class="note"><b>چرا چشم ما فریب می‌خورد؟</b>PWM پایهٔ ۹ در Uno R3 حدود ۴۹۰ بار در ثانیه تکرار می‌شود. چشم ما بیشتر از حدود ۶۰ تا ۹۰ چشمک در ثانیه را از هم جدا نمی‌بیند و فقط میانگین نور را حس می‌کند.</div></div>
+ <h3>تمرین</h3>
+ <ul class="prac">
+  <li>روشنایی LED را با پتانسیومتر کنترل کنید. راهنمایی: <code>analogWrite(9, analogRead(A0) / 4);</code> چرا تقسیم بر ۴؟<details><summary>جواب</summary>چون analogRead تا ۱۰۲۳ می‌رود و analogWrite تا ۲۵۵. ۱۰۲۳ ÷ ۴ تقریباً ۲۵۵ است.</details></li>
+  <li>اگر LED RGB دارید، سه رنگ را با سه پایهٔ PWM (9، 10، 11) ترکیب کنید و رنگ نارنجی بسازید.</li>
+  <li><code>analogWrite(8, 128)</code> روی Uno چه می‌کند؟<details><summary>جواب</summary>پایهٔ ۸ PWM ندارد. آردوینو برای عددهای کمتر از ۱۲۸ آن را LOW و برای ۱۲۸ به بالا HIGH می‌کند؛ پس LED کاملاً روشن می‌شود، نه نیمه‌روشن.</details></li>
+ </ul>
+ <div class="quiz" data-quiz="ch6"></div>
+</div></div>
+<div class="done-row"><button class="done-btn" data-done="ch6">این فصل را تمام کردم</button></div>
+</section>
+
+<!-- CH7 -->
+<section id="ch7" data-ch="ch7">
+<div class="band chead"><div class="wrap">
+ <div class="num">فصل ۷</div><h2>صدا و حرکت: بوق و سروو موتور</h2>
+ <p>آردوینو می‌تواند آواز بخواند و بازوی ربات را بچرخاند. هر دو با موج‌هایی ساخته می‌شوند که دیگر می‌شناسید.</p>
+ <div class="goals"><span>tone()</span><span>کتابخانهٔ Servo</span><span>تغذیهٔ موتورها</span></div>
+</div></div>
+<div class="band"><div class="wrap">
+ <div class="two">
+  <div class="prose">
+   <h3 style="margin-top:0">بوق پیزو</h3>
+   <p><code>tone(pin, frequency)</code> روی پایه یک موج مربعی با فرکانس دلخواه می‌سازد. بوق پیزو آن را به صدا تبدیل می‌کند. ۴۴۰ هرتز نت «لا» است. <code>noTone(pin)</code> صدا را قطع می‌کند.</p>
+   <p>یک پایهٔ بوق را به پایهٔ ۸ و دیگری را به GND وصل کنید. اگر بوق شما علامت + دارد، آن را به پایهٔ ۸ بدهید. اگر بوق «اکتیو» باشد (با وصل کردن مستقیم به ۵ ولت خودش بوق می‌زند)، فقط یک نت ثابت می‌دهد؛ برای ملودی، بوق «پسیو» لازم است.</p>
+  </div>
+  <figure style="margin:0"><img src="img/servo.jpg" alt="سروو موتور کوچک آبی SG90 با سه سیم قهوه‌ای، قرمز و نارنجی" width="900" height="743"><figcaption>سروو SG90: سیم قهوه‌ای GND، قرمز ۵ ولت، نارنجی سیگنال.</figcaption></figure>
+ </div>
+ <div class="code" data-code="melody"></div>
+ <div class="prose">
+  <h3>سروو موتور</h3>
+  <p>سروو موتوری است که به جای چرخیدن دائم، به زاویهٔ مشخصی (۰ تا ۱۸۰ درجه) می‌رود و همان‌جا می‌ماند. با پالس‌هایی کنترل می‌شود که هر ۲۰ میلی‌ثانیه تکرار می‌شوند و پهنای آن‌ها (حدود ۱ تا ۲ میلی‌ثانیه) زاویه را تعیین می‌کند. کتابخانهٔ <code>Servo</code> این حساب‌ها را برای ما انجام می‌دهد.</p>
+ </div>
+ <article class="proj">
+  <header><h3>پروژهٔ ۴: عقربهٔ کنترل‌شده با پیچ</h3><span>حدود ۳۰ دقیقه · آسان</span></header>
+  <div class="in">
+   <ul class="parts"><li>۱ سروو SG90</li><li>۱ پتانسیومتر ۱۰ کیلو</li><li>سیم</li><li>یک تکه مقوا برای عقربه</li></ul>
+   <ol class="steps" data-steps="p4">
+    <li>سیم قهوه‌ای سروو به GND، قرمز به 5V، نارنجی به پایهٔ ۹.</li>
+    <li>پایه‌های کناری پتانسیومتر به 5V و GND، پایهٔ وسط به A0.</li>
+    <li>یک عقربهٔ مقوایی روی بازوی سروو بچسبانید و زیرش درجه‌بندی بکشید.</li>
+    <li>کد را بفرستید و پیچ را بچرخانید.</li>
+   </ol>
+   <div class="code" data-code="knob"></div>
+   <div class="warn"><b>برق موتورها</b>یک سروو کوچک SG90 بدون بار را می‌شود از 5V آردوینو تغذیه کرد. ولی موتورهای بزرگ‌تر یا چند سروو با هم، جریان زیادی می‌کشند و برد را ریست می‌کنند. برای آن‌ها منبع تغذیهٔ جدا بگذارید و GND منبع را به GND آردوینو وصل کنید. هیچ‌وقت موتور DC را مستقیم به پایهٔ آردوینو وصل نکنید.</div>
+   <div class="chal"><b>چالش:</b> یک «نورسنج عقربه‌ای» بسازید: به جای پتانسیومتر از مدار LDR فصل ۵ استفاده کنید تا عقربه میزان نور را نشان دهد.</div>
+  </div>
+ </article>
+ <div class="quiz" data-quiz="ch7"></div>
+</div></div>
+<div class="done-row"><button class="done-btn" data-done="ch7">این فصل را تمام کردم</button></div>
+</section>
+
+<!-- CH8 -->
+<section id="ch8" data-ch="ch8">
+<div class="band chead"><div class="wrap">
+ <div class="num">فصل ۸</div><h2>پروژهٔ بزرگ: بازی حافظهٔ نور و صدا</h2>
+ <p>همهٔ چیزهایی که یاد گرفتید را کنار هم می‌گذاریم: خروجی، ورودی، صدا، آرایه و تابع. نتیجه، یک بازی واقعی است که دوستانتان را درگیر می‌کند.</p>
+ <div class="goals"><span>آرایه‌ها</span><span>random()</span><span>طراحی برنامه با تابع</span></div>
+</div></div>
+<div class="band"><div class="wrap">
+ <div class="two">
+  <div class="prose">
+   <p>بازی یک الگوی نور و صدا پخش می‌کند. شما باید همان را با دکمه‌ها تکرار کنید. هر دور، یک قدم به الگو اضافه می‌شود. یک اشتباه، و بازی از اول!</p>
+   <p>قبل از ساختن، در این نسخهٔ مرورگری بازی کنید تا قانون‌ها را حس کنید:</p>
+  </div>
+  <div class="game" id="sg">
+   <div class="simon" id="sgPad"><button style="background:#ff3b2f;color:#ff3b2f" aria-label="قرمز" data-i="0"></button><button style="background:#ffd23f;color:#ffd23f" aria-label="زرد" data-i="1"></button><button style="background:#2fd16a;color:#2fd16a" aria-label="سبز" data-i="2"></button></div>
+   <button class="btn hot" id="sgStart">شروع بازی</button>
+   <div id="sgMsg" aria-live="polite">رکورد شما اینجا نمایش داده می‌شود.</div>
+  </div>
+ </div>
+ <article class="proj">
+  <header><h3>پروژهٔ ۵: بازی حافظه</h3><span>۱ تا ۲ ساعت · چالشی</span></header>
+  <div class="in">
+   <ul class="parts"><li>۳ LED (قرمز، زرد، سبز)</li><li>۳ مقاومت برای LEDها</li><li>۳ دکمه</li><li>۱ بوق پیزو پسیو</li><li>بردبورد و سیم زیاد</li></ul>
+   <div class="scroll"><table>
+    <thead><tr><th>قطعه</th><th>پایهٔ آردوینو</th><th>طرف دیگر</th></tr></thead>
+    <tbody>
+     <tr><td>LED قرمز (آند)</td><td class="ltr">8</td><td>مقاومت به GND</td></tr>
+     <tr><td>LED زرد (آند)</td><td class="ltr">9</td><td>مقاومت به GND</td></tr>
+     <tr><td>LED سبز (آند)</td><td class="ltr">10</td><td>مقاومت به GND</td></tr>
+     <tr><td>دکمهٔ قرمز</td><td class="ltr">2</td><td>GND</td></tr>
+     <tr><td>دکمهٔ زرد</td><td class="ltr">3</td><td>GND</td></tr>
+     <tr><td>دکمهٔ سبز</td><td class="ltr">4</td><td>GND</td></tr>
+     <tr><td>بوق (+)</td><td class="ltr">12</td><td>GND</td></tr>
+    </tbody></table></div>
+   <ol class="steps" data-steps="p5">
+    <li>سه مدار LED را بسازید و هر کدام را جدا با کد چشمک‌زن آزمایش کنید.</li>
+    <li>دکمه‌ها را زیر LED هم‌رنگشان بگذارید و با کد فصل ۴ آزمایش کنید.</li>
+    <li>بوق را وصل کنید و با کد ملودی فصل ۷ آزمایش کنید.</li>
+    <li>حالا کد کامل بازی را بفرستید.</li>
+   </ol>
+   <div class="note"><b>عادت مهندس‌ها</b>هیچ‌وقت کل مدار و کل کد را یک‌جا نسازید. هر بخش را جدا آزمایش کنید. اگر بعداً چیزی خراب شد، می‌دانید کجا را بگردید.</div>
+   <div class="code" data-code="simon"></div>
+   <h3>کد چطور کار می‌کند</h3>
+   <ul>
+    <li><code>seq</code> یک <b>آرایه</b> است: ۵۰ خانه که الگوی بازی در آن ذخیره می‌شود. <code>len</code> می‌گوید چند خانه پر شده.</li>
+    <li><code>random(3)</code> عددی تصادفی از ۰ تا ۲ می‌دهد. <code>randomSeed(analogRead(A5))</code> نویز یک پایهٔ آنالوگ آزاد را بذر تصادف می‌کند تا هر بار الگو فرق کند.</li>
+    <li><code>flash</code> یک رنگ را با صدایش پخش می‌کند. <code>waitButton</code> منتظر فشار دکمه می‌ماند و اگر ۳ ثانیه کسی دکمه نزند، ۱- برمی‌گرداند که یعنی باخت.</li>
+    <li>هر بار <code>loop()</code> یک دور بازی است: یک قدم اضافه، پخش الگو، خواندن جواب.</li>
+   </ul>
+   <div class="chal"><b>چالش‌ها:</b> (۱) با هر دور، بازی سریع‌تر شود. (۲) امتیاز را در Serial Monitor چاپ کنید. (۳) یک رنگ چهارم با LED آبی و دکمهٔ چهارم اضافه کنید. چه چیزهایی در کد باید عوض شود؟</div>
+  </div>
+ </article>
+ <div class="quiz" data-quiz="ch8"></div>
+</div></div>
+<div class="done-row"><button class="done-btn" data-done="ch8">این فصل را تمام کردم</button></div>
+</section>
+
+<!-- PART 2 -->
+<section class="band part" style="background:var(--st)"><h2>بخش دوم: STM32</h2><p>همان مفاهیم، روی تراشه‌ای ۳۲ بیتی و پنج برابر سریع‌تر؛ و بعد، یک قدم به درون خود سخت‌افزار.</p></section>
+
+<!-- CH9 -->
+<section id="ch9" data-ch="ch9" class="st">
+<div class="band chead st"><div class="wrap">
+ <div class="num">فصل ۹</div><h2>سلام STM32</h2>
+ <p>شرکت STMicroelectronics صدها مدل میکروکنترلر با هستهٔ ARM Cortex-M ساخته که اسم خانوادگی همه‌شان STM32 است. در صنعت، این تراشه‌ها همه جا هستند.</p>
+ <div class="goals"><span>STM32 چه فرقی با آردوینو دارد؟</span><span>برد Nucleo</span><span>منطق ۳٫۳ ولت</span></div>
+</div></div>
+<div class="band"><div class="wrap">
+ <div class="two">
+  <div class="widget st" style="margin-top:0">
+   <h3>برد Nucleo-F401RE را بشناسید</h3>
+   <div class="hot-wrap" id="hsNuc"><img src="img/nucleo.jpg" alt="برد STM32 Nucleo-F401RE با نقطه‌های قابل کلیک" width="900" height="1008"></div>
+   <div class="hs-info st" id="hsNucInfo" aria-live="polite">روی هر نقطه بزنید.</div>
+  </div>
+  <div class="prose">
+   <p>در این کتاب از برد <b>Nucleo-F401RE</b> استفاده می‌کنیم. ارزان است، برنامه‌ریز داخلی دارد و پایه‌هایش هم‌جای Uno است، پس شیلدها و دانسته‌های آردوینویی شما رویش کار می‌کنند. هر برد Nucleo-64 دیگری (مثل F411RE، F446RE یا C031C6) هم با تغییرات خیلی کم کار می‌کند.</p>
+   <p>نیمهٔ بالایی برد یک برنامه‌ریز و دیباگر کامل به اسم <b>ST-LINK</b> است. با آن نه فقط برنامه را می‌فرستید، بلکه می‌توانید برنامه را وسط اجرا متوقف کنید و داخل متغیرها را ببینید. این کار روی Uno R3 ممکن نیست.</p>
+   <div class="warn"><b>۳٫۳ ولت، نه ۵ ولت</b>پایه‌های STM32 با ۳٫۳ ولت کار می‌کنند. خروجی HIGH آن‌ها ۳٫۳ ولت است و ورودی‌های آنالوگ نباید بیشتر از ۳٫۳ ولت ببینند. بسیاری از پایه‌ها در حالت دیجیتال ۵ ولت را تحمل می‌کنند، ولی نه همه. قانون ساده و امن: <b>در پروژه‌های STM32 به جای 5V از 3V3 استفاده کنید.</b></div>
+  </div>
+ </div>
+ <h3>مقایسه با عدد</h3>
+ <div class="spec" id="spec"></div>
+ <p class="lab">منبع: دیتاشیت ATmega328P و STM32F401RE. مقیاس هر ردیف جداست.</p>
+
+ <h3>خانوادهٔ بزرگ STM32</h3>
+ <div class="two">
+  <figure><img src="img/bluepill.jpg" alt="برد کوچک آبی رنگ Blue Pill با تراشهٔ STM32F103C8T6 و پین‌هدرهای زرد" width="900" height="608"><figcaption>«Blue Pill» با STM32F103C8T6. ارزان و محبوب، اما بسیاری از نمونه‌های بازار تراشهٔ تقلبی یا کپی دارند و برنامه‌ریز جدا لازم دارند. برای شروع، Nucleo مطمئن‌تر است.</figcaption></figure>
+  <figure><img src="img/giga.jpg" alt="برد Arduino GIGA R1 WiFi که روی تراشهٔ اصلی آن STM32H747XIH6 نوشته شده" width="639" height="341"><figcaption>غافلگیری: Arduino GIGA R1 و Portenta H7 خودشان یک STM32H747 دوهسته‌ای دارند. نوشتهٔ روی تراشه را ببینید.</figcaption></figure>
+ </div>
+ <figure style="max-width:420px;margin-inline:auto"><img src="img/disco.jpg" alt="برد Discovery STM32F429 با صفحهٔ نمایش لمسی" width="900" height="1200"><figcaption>بردهای Discovery مثل STM32F429I-DISC1 صفحه‌نمایش، حسگر و حافظه هم دارند.</figcaption></figure>
+ <div class="quiz" data-quiz="ch9"></div>
+</div></div>
+<div class="done-row"><button class="done-btn" data-done="ch9">این فصل را تمام کردم</button></div>
+</section>
+
+<!-- CH10 -->
+<section id="ch10" data-ch="ch10" class="st">
+<div class="band chead st"><div class="wrap">
+ <div class="num">فصل ۱۰</div><h2>STM32 با زبانی که بلدید</h2>
+ <p>پروژهٔ STM32duino اجازه می‌دهد بردهای STM32 را با همان Arduino IDE و همان دستورها برنامه‌ریزی کنید. پل خوبی برای شروع است.</p>
+ <div class="goals"><span>نصب بستهٔ STM32</span><span>LED و دکمهٔ روی برد</span><span>ADC دوازده بیتی و وقفه</span></div>
+</div></div>
+<div class="band"><div class="wrap">
+ <div class="prose">
+  <h3 style="margin-top:0">نصب</h3>
+  <ol class="steps" data-steps="s1">
+   <li>در Arduino IDE به File ← Preferences بروید و این آدرس را در کادر Additional boards manager URLs بچسبانید:<div class="code" data-code="url"></div></li>
+   <li>Tools ← Board ← Boards Manager را باز کنید، عبارت <b>STM32 MCU based boards</b> را جست‌وجو و نصب کنید.</li>
+   <li>برای فرستادن برنامه، نرم‌افزار رایگان <b>STM32CubeProgrammer</b> را هم از سایت st.com نصب کنید.</li>
+   <li>از منوی Tools این‌ها را انتخاب کنید: Board: <b>Nucleo-64</b>، Board part number: <b>Nucleo F401RE</b>، Upload method: <b>STM32CubeProgrammer (SWD)</b>.</li>
+   <li>Nucleo را با کابل USB وصل کنید. LED قرمز/سبز COM باید روشن شود و برد مثل یک فلش‌مموری به اسم NODE_F401RE دیده می‌شود.</li>
+  </ol>
+  <h3>چشمک‌زن، دوباره!</h3>
+  <p>همان کد فصل ۱ را بدون هیچ تغییری بفرستید. LED سبز LD2 چشمک می‌زند. در Nucleo، <code>LED_BUILTIN</code> به پایهٔ <code>PA5</code> وصل است که روی هدر آردوینویی همان D13 است.</p>
+  <p>یک فرق جالب: در STM32 هر پایه اسمی مثل <code>PA5</code> دارد؛ یعنی پایهٔ شمارهٔ ۵ از «درگاه A». STM32duino هم این اسم‌ها و هم شماره‌های آردوینویی را می‌فهمد.</p>
+  <h3>دکمهٔ آبی روی برد</h3>
+  <p>دکمهٔ آبی B1 به پایهٔ <code>PC13</code> وصل است و در STM32duino اسم <code>USER_BTN</code> را دارد. روی برد خودش مقاومت بالاکش دارد، پس مثل فصل ۴، <b>فشرده یعنی LOW</b>.</p>
+ </div>
+ <div class="code" data-code="stmBtn"></div>
+ <div class="prose">
+  <h3>ADC دوازده بیتی</h3>
+  <p>ADC در STM32F401 دوازده بیتی است: ۴۰۹۶ پله به جای ۱۰۲۴. برای سازگاری با آردوینو، STM32duino به طور پیش‌فرض ۱۰ بیتی می‌خواند. با <code>analogReadResolution(12)</code> دقت کامل را آزاد کنید. یادتان باشد مرجع ولتاژ ۳٫۳ ولت است.</p>
+ </div>
+ <div class="code" data-code="stmAdc"></div>
+ <div class="prose">
+  <h3>وقفه: دیگر منتظر نمانید</h3>
+  <p>تا اینجا برنامه مدام دکمه را «نگاه» می‌کرد. به این کار <b>پرس‌وجو (polling)</b> می‌گویند. راه بهتر <b>وقفه (interrupt)</b> است: سخت‌افزار هر وقت دکمه فشرده شد، کار فعلی را نگه می‌دارد، تابع کوچکی را اجرا می‌کند و برمی‌گردد. مثل زنگ در؛ لازم نیست مدام پشت در بایستید.</p>
+ </div>
+ <div class="code" data-code="stmIrq"></div>
+ <div class="note"><b>چرا volatile؟</b>متغیری که هم در تابع وقفه و هم در loop استفاده می‌شود باید <code>volatile</code> باشد تا کامپایلر هر بار مقدار واقعی آن را از حافظه بخواند. تابع وقفه هم باید خیلی کوتاه باشد: <code>delay</code> و <code>Serial.print</code> داخلش ممنوع.</div>
+ <h3>تمرین</h3>
+ <ul class="prac">
+  <li>بازی سرعت عمل فصل ۴ را روی Nucleo اجرا کنید، با LD2 و دکمهٔ آبی. چه چیزهایی باید عوض شود؟<details><summary>جواب</summary>پایهٔ LED را <code>LED_BUILTIN</code> و پایهٔ دکمه را <code>USER_BTN</code> کنید. چون دکمه بالاکش بیرونی دارد، <code>INPUT</code> کافی است (INPUT_PULLUP هم ضرری ندارد). بقیهٔ کد همان است.</details></li>
+  <li>مدار LDR فصل ۵ را این بار با <b>3V3</b> به جای 5V ببندید و عددهای ۱۲ بیتی را در Serial Plotter ببینید.</li>
+ </ul>
+ <div class="quiz" data-quiz="ch10"></div>
+</div></div>
+<div class="done-row"><button class="done-btn" data-done="ch10">این فصل را تمام کردم</button></div>
+</section>
+
+<!-- CH11 -->
+<section id="ch11" data-ch="ch11" class="st">
+<div class="band chead st"><div class="wrap">
+ <div class="num">فصل ۱۱</div><h2>زیر کاپوت: رجیسترها</h2>
+ <p>digitalWrite در واقع چه می‌کند؟ در این فصل LED را بدون هیچ تابع آماده‌ای روشن می‌کنیم؛ مستقیم با نوشتن بیت در حافظهٔ سخت‌افزار.</p>
+ <div class="goals"><span>رجیستر چیست</span><span>عملگرهای بیتی</span><span>خواندن دیتاشیت</span></div>
+</div></div>
+<div class="band"><div class="wrap">
+ <div class="prose">
+  <p>داخل میکروکنترلر، هر بخش سخت‌افزار (درگاه‌های پایه، تایمرها، ADC) با چند خانهٔ حافظهٔ مخصوص کنترل می‌شود که به آن‌ها <b>رجیستر</b> می‌گوییم. هر رجیستر در STM32 سی‌ودو بیت دارد و هر بیت یا گروهی از بیت‌ها کلیدی برای یک کار است.</p>
+  <p>برای روشن کردن LED روی PA5 سه کار لازم است:</p>
+  <ol>
+   <li><b>روشن کردن ساعت درگاه A.</b> برای صرفه‌جویی در مصرف برق، همهٔ بخش‌ها اول خاموش‌اند. بیت <code>GPIOAEN</code> در رجیستر <code>RCC-&gt;AHB1ENR</code> ساعت درگاه A را وصل می‌کند.</li>
+   <li><b>خروجی کردن پایهٔ ۵.</b> رجیستر <code>MODER</code> برای هر پایه دو بیت دارد. برای پایهٔ ۵، بیت‌های ۱۰ و ۱۱. مقدار <code>01</code> یعنی خروجی.</li>
+   <li><b>نوشتن ۱ در بیت ۵ رجیستر <code>ODR</code></b> (رجیستر دادهٔ خروجی). همین!</li>
+  </ol>
+ </div>
+ <div class="widget" id="reg">
+  <h3>رجیستر GPIOA را خودتان بنویسید</h3>
+  <p>روی بیت‌ها بزنید. سعی کنید LD2 را روشن کنید. بیت‌های مربوط به پایهٔ ۵ قاب نارنجی دارند.</p>
+  <div class="row" style="margin-bottom:8px"><label class="ltr"><input type="checkbox" id="regClk"> RCC-&gt;AHB1ENR : GPIOAEN (bit 0)</label></div>
+  <p class="lab ltr" style="text-align:left">GPIOA-&gt;MODER (bits 15..0) = <span id="regMv"></span></p>
+  <div class="bits" id="regM"></div>
+  <p class="lab ltr" style="text-align:left;margin-top:12px">GPIOA-&gt;ODR (bits 15..0) = <span id="regOv"></span></p>
+  <div class="bits" id="regO"></div>
+  <div class="row" style="margin-top:16px;gap:16px"><div class="led" id="regL" style="background:#13421f"></div><p id="regMsg" style="margin:0" aria-live="polite"></p></div>
+ </div>
+ <div class="prose">
+  <h3>همین کار با کد</h3>
+  <p>این اسکچ را در همان Arduino IDE با برد Nucleo بفرستید. STM32duino فایل‌های CMSIS را دارد که اسم همهٔ رجیسترها را تعریف کرده‌اند.</p>
+ </div>
+ <div class="code" data-code="reg"></div>
+ <div class="prose">
+  <h3>عملگرهای بیتی در یک نگاه</h3>
+  <div class="scroll"><table>
+   <thead><tr><th>عبارت</th><th>کار</th></tr></thead>
+   <tbody>
+    <tr><td class="ltr"><code>1UL &lt;&lt; 5</code></td><td>عددی که فقط بیت ۵ آن ۱ است (۳۲)</td></tr>
+    <tr><td class="ltr"><code>x |= m</code></td><td>بیت‌های m را ۱ کن، بقیه دست نخورند</td></tr>
+    <tr><td class="ltr"><code>x &amp;= ~m</code></td><td>بیت‌های m را ۰ کن، بقیه دست نخورند</td></tr>
+    <tr><td class="ltr"><code>x ^= m</code></td><td>بیت‌های m را برعکس کن</td></tr>
+    <tr><td class="ltr"><code>x &amp; m</code></td><td>ببین بیت‌های m روشن‌اند یا نه</td></tr>
+   </tbody></table></div>
+  <div class="tip"><b>BSRR: راه حرفه‌ای‌ها</b>نوشتن <code>ODR ^= ...</code> اول رجیستر را می‌خواند و بعد می‌نویسد. اگر وسط این دو کار یک وقفه پایهٔ دیگری از همان درگاه را عوض کند، تغییرش گم می‌شود. رجیستر <code>BSRR</code> این مشکل را ندارد: <code>GPIOA-&gt;BSRR = 1UL &lt;&lt; 5;</code> فقط پایهٔ ۵ را روشن و <code>GPIOA-&gt;BSRR = 1UL &lt;&lt; (5 + 16);</code> فقط آن را خاموش می‌کند.</div>
+  <p>همهٔ این اطلاعات از کجا آمده؟ از <b>Reference Manual</b> تراشه (برای F401 سند RM0368). یاد گرفتن خواندن این سندها مهم‌ترین مهارت یک مهندس سیستم‌های نهفته است. بخش GPIO آن را باز کنید و جدول MODER را پیدا کنید.</p>
+ </div>
+ <h3>تمرین</h3>
+ <ul class="prac">
+  <li>برای خروجی کردن پایهٔ PA6، کدام بیت‌های MODER را باید چه کنیم؟<details><summary>جواب</summary>پایهٔ n از بیت‌های 2n و 2n+1 استفاده می‌کند. برای پایهٔ ۶: بیت ۱۲ را ۱ و بیت ۱۳ را ۰ کنید.</details></li>
+  <li>کد چشمک‌زن را با <code>BSRR</code> بازنویسی کنید.</li>
+  <li>با خواندن رجیستر <code>GPIOC-&gt;IDR</code> حالت دکمهٔ PC13 را بخوانید. یادتان نرود ساعت درگاه C را هم روشن کنید (<code>RCC_AHB1ENR_GPIOCEN</code>).</li>
+ </ul>
+ <div class="quiz" data-quiz="ch11"></div>
+</div></div>
+<div class="done-row"><button class="done-btn" data-done="ch11">این فصل را تمام کردم</button></div>
+</section>
+
+<!-- CH12 -->
+<section id="ch12" data-ch="ch12" class="st">
+<div class="band chead st"><div class="wrap">
+ <div class="num">فصل ۱۲</div><h2>ابزارهای حرفه‌ای: STM32CubeMX، CubeIDE و HAL</h2>
+ <p>مهندس‌ها در صنعت معمولاً با ابزارهای خود ST کار می‌کنند. پایه‌ها را با کلیک تنظیم می‌کنید و کد پایه خودکار ساخته می‌شود.</p>
+ <div class="goals"><span>ساخت پروژه در CubeMX</span><span>کتابخانهٔ HAL</span><span>وقفهٔ EXTI</span></div>
+</div></div>
+<div class="band"><div class="wrap">
+ <div class="prose">
+  <p>از نسخهٔ ۲ به بعد، STM32CubeIDE (محیط برنامه‌نویسی) و STM32CubeMX (ابزار تنظیم پایه‌ها و ساخت کد) دو برنامهٔ جدا هستند. هر دو رایگان‌اند و از st.com دانلود می‌شوند.</p>
+  <ol class="steps" data-steps="s2">
+   <li>STM32CubeMX را باز کنید و <b>Access to Board Selector</b> را بزنید. NUCLEO-F401RE را جست‌وجو و انتخاب کنید.</li>
+   <li>وقتی پرسید پریفرال‌ها با حالت پیش‌فرض تنظیم شوند، Yes را بزنید. حالا LD2 روی PA5 و B1 روی PC13 از قبل نام‌گذاری شده‌اند.</li>
+   <li>در تب Pinout، روی PC13 کلیک کنید و مطمئن شوید <b>GPIO_EXTI13</b> است. در System Core ← NVIC، گزینهٔ <b>EXTI line[15:10] interrupts</b> را فعال کنید.</li>
+   <li>در تب Project Manager، اسم پروژه را بنویسید و Toolchain را <b>STM32CubeIDE</b> بگذارید. بعد GENERATE CODE را بزنید.</li>
+   <li>در STM32CubeIDE از منوی File ← STM32 Project Create/Import، گزینهٔ Import STM32CubeMX/STM32CubeIDE Project را بزنید و پوشهٔ پروژه را بدهید.</li>
+   <li>فایل <code>Core/Src/main.c</code> را باز کنید. کد خودتان را فقط بین خط‌های <code>USER CODE BEGIN</code> و <code>USER CODE END</code> بنویسید؛ وگرنه با ساخت دوبارهٔ کد پاک می‌شود.</li>
+  </ol>
+  <h3>چشمک‌زن با HAL</h3>
+  <p><b>HAL</b> کتابخانه‌ای از ST است که کار با رجیسترها را در تابع‌های خوانا می‌پیچد. داخل حلقهٔ <code>while (1)</code> در main.c بنویسید:</p>
+ </div>
+ <div class="code" data-code="hal"></div>
+ <div class="prose">
+  <p>Run (فلش سبز) را بزنید. CubeIDE برنامه را کامپایل و از طریق ST-LINK روی برد می‌فرستد.</p>
+  <h3>وقفه با HAL</h3>
+  <p>HAL هر وقت وقفهٔ یک پایه رخ دهد، تابعی به اسم <code>HAL_GPIO_EXTI_Callback</code> را صدا می‌زند. کافی است آن را در بخش <code>USER CODE BEGIN 4</code> تعریف کنیم:</p>
+ </div>
+ <div class="code" data-code="halIrq"></div>
+ <div class="tip"><b>دیباگر، ابرقدرت شما</b>به جای Run، Debug (حشرهٔ سبز) را بزنید. روی شمارهٔ خط داخل callback دوبار کلیک کنید تا یک نقطهٔ توقف (breakpoint) بگذارید. حالا دکمهٔ آبی را بزنید: برنامه دقیقاً همان‌جا می‌ایستد و می‌توانید مقدار متغیرها را ببینید.</div>
+ <div class="prose">
+  <h3>سه راه برای یک کار</h3>
+  <div class="scroll"><table>
+   <thead><tr><th>روش</th><th>کد روشن کردن LD2</th><th>کی مناسب است</th></tr></thead>
+   <tbody>
+    <tr><td>Arduino</td><td class="ltr"><code>digitalWrite(LED_BUILTIN, HIGH);</code></td><td>یادگیری و ساخت سریع</td></tr>
+    <tr><td>HAL</td><td class="ltr"><code>HAL_GPIO_WritePin(LD2_GPIO_Port, LD2_Pin, GPIO_PIN_SET);</code></td><td>پروژه‌های جدی و صنعتی</td></tr>
+    <tr><td>رجیستر</td><td class="ltr"><code>GPIOA-&gt;BSRR = 1UL &lt;&lt; 5;</code></td><td>سرعت بیشترین، فهم عمیق</td></tr>
+   </tbody></table></div>
+ </div>
+ <div class="quiz" data-quiz="ch12"></div>
+</div></div>
+<div class="done-row"><button class="done-btn" data-done="ch12">این فصل را تمام کردم</button></div>
+</section>
+
+<!-- CH13 -->
+<section id="ch13" data-ch="ch13" class="st">
+<div class="band chead st"><div class="wrap">
+ <div class="num">فصل ۱۳</div><h2>پروژهٔ پایانی: ساز نوری</h2>
+ <p>یک ساز موسیقی که با سایهٔ دست نواخته می‌شود. ADC دوازده بیتی STM32 نور را می‌خواند و بوق، نت متناسب را پخش می‌کند.</p>
+ <div class="goals"><span>همهٔ مهارت‌ها با هم</span><span>کار با 3V3</span><span>طراحی خودتان</span></div>
+</div></div>
+<div class="band"><div class="wrap">
+ <article class="proj st">
+  <header><h3>پروژهٔ ۶: ساز نوری با Nucleo</h3><span>۱ تا ۲ ساعت · چالشی</span></header>
+  <div class="in">
+   <ul class="parts"><li>برد Nucleo-F401RE</li><li>۱ مقاومت نوری</li><li>۱ مقاومت ۱۰ کیلو</li><li>۱ بوق پیزو پسیو</li><li>سیم</li></ul>
+   <ol class="steps" data-steps="p6">
+    <li>یک پایهٔ LDR را به <b>3V3</b> روی هدر Nucleo وصل کنید (نه 5V!).</li>
+    <li>پایهٔ دیگر LDR را به A0 و از همان نقطه، مقاومت ۱۰ کیلو را به GND وصل کنید.</li>
+    <li>پایهٔ + بوق را به D8 و پایهٔ دیگرش را به GND وصل کنید.</li>
+    <li>کد را بفرستید. دستتان را بالای LDR بالا و پایین ببرید.</li>
+    <li>با دکمهٔ آبی، بین حالت «پیوسته» و حالت «نت‌های گام» جابه‌جا شوید.</li>
+   </ol>
+   <div class="code" data-code="theremin"></div>
+   <p>در حالت گام، به جای هر فرکانسی، فقط نت‌های گام دو ماژور (دو، ر، می، فا، سل، لا، سی، دو) پخش می‌شوند. عدد ADC به اندیس آرایه <code>SCALE</code> تبدیل می‌شود. دکمه با وقفه خوانده می‌شود، پس حتی وسط پخش صدا هم واکنش نشان می‌دهد.</p>
+   <div class="chal"><b>پروژه را مال خودتان کنید:</b> (۱) با Serial Plotter مقدار نور اتاق را ببینید و بازهٔ <code>map</code> را تنظیم کنید. (۲) LD2 را هم‌زمان با صدا با PWM کم و زیاد کنید. (۳) نسخهٔ HAL این پروژه را در CubeIDE بسازید؛ برای صدا باید یک تایمر را در حالت PWM تنظیم کنید. این یک چالش واقعاً حرفه‌ای است.</div>
+  </div>
+ </article>
+ <div class="box">
+  <h3>از اینجا به کجا؟</h3>
+  <p>حالا پایه‌های اصلی را دارید. چند مسیر برای ادامه:</p>
+  <ul>
+   <li><b>ارتباطات:</b> پروتکل‌های I2C و SPI را یاد بگیرید و نمایشگر OLED یا حسگر شتاب‌سنج وصل کنید.</li>
+   <li><b>رباتیک:</b> با درایور موتور (مثل TB6612) یک ماشین دو چرخ بسازید.</li>
+   <li><b>اینترنت اشیا:</b> با Uno R4 WiFi یا ESP32 داده‌های حسگر را به گوشی بفرستید.</li>
+   <li><b>عمیق‌تر در STM32:</b> تایمرها، DMA و سیستم‌عامل بلادرنگ FreeRTOS.</li>
+  </ul>
+ </div>
+ <div class="quiz" data-quiz="ch13"></div>
+</div></div>
+<div class="done-row"><button class="done-btn" data-done="ch13">این فصل را تمام کردم</button></div>
+</section>
+
+<!-- HELP -->
+<section id="help" class="band" style="background:var(--hot2)">
+ <div class="wrap">
+  <h2>چرا کار نمی‌کند؟</h2>
+  <p>کار نکردن مدار بخشی عادی از الکترونیک است. حتی مهندس‌های باتجربه هم هر روز با آن روبه‌رو می‌شوند. به سؤال‌ها جواب دهید تا مشکل را پیدا کنیم.</p>
+  <div class="box trouble" id="tr" aria-live="polite"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap prose" style="max-width:900px">
+  <h2>واژه‌نامه</h2>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>واژه</th><th>معنی</th></tr></thead>
+   <tbody id="gloss"></tbody>
+  </table></div>
+  <h2 style="margin-top:1.5em">منبع عکس‌ها</h2>
+  <ul class="credits" id="credits"></ul>
+ </div>
+</section>
+
+<footer class="band">
+ <p>متن، کدها و ابزارهای تعاملی این کتاب برای استفادهٔ آموزشی آزادند. عکس‌ها مجوزهای جداگانهٔ خود را دارند که بالاتر آمده است.</p>
+</footer>
+
+<script src="codes.js"></script>
+<script src="book.js"></script>
+</body>
+</html>
