@@ -16,7 +16,10 @@
 --codebg:#0e2326;--ok:#0a8a4a;--bad:#d1342f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px;scroll-behavior:smooth}
+html{scroll-padding-top:64px;scroll-behavior:auto}
+[hidden]{display:none!important}
+#pager{display:flex;justify-content:space-between;gap:12px;max-width:1120px;margin:0 auto;padding:28px max(5vw,16px) 8px}
+#pager a{flex:0 1 auto}#pager span{flex:0 1 auto}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 Vazirmatn,Tahoma,sans-serif;overflow-x:clip}
 img{max-width:100%;height:auto;display:block}
@@ -201,7 +204,7 @@ footer a{color:#fff}
 </div></nav>
 
 <!-- COVER -->
-<header class="band cover" id="start">
+<header class="band cover" id="start" data-pg="start">
  <div>
   <h1>از چشمک یک LED تا قلب یک تراشهٔ ۳۲ بیتی</h1>
   <p>کتابی تعاملی برای دانش‌آموزان دبیرستان. اول با آردوینو مدار می‌بندیم و برنامه می‌نویسیم، بعد به سراغ STM32 می‌رویم؛ همان تراشه‌ای که در پهپادها، ابزارهای پزشکی و ماشین‌های امروزی کار می‌کند.</p>
@@ -214,7 +217,7 @@ footer a{color:#fff}
  </div>
 </header>
 
-<section class="band">
+<section class="band" data-pg="start">
  <div class="wrap">
   <div class="two">
    <div class="prose">
@@ -231,7 +234,7 @@ footer a{color:#fff}
  </div>
 </section>
 
-<section class="band" id="kit" style="background:var(--teal2)">
+<section class="band" id="kit" style="background:var(--teal2)" data-pg="start">
  <div class="wrap">
   <h2>جعبه‌ابزار شما</h2>
   <div class="two">
@@ -246,7 +249,7 @@ footer a{color:#fff}
 </section>
 
 <!-- PART 1 -->
-<section class="band part"><h2>بخش اول: آردوینو</h2><p>هشت فصل، از روشن کردن اولین LED تا ساختن یک بازی حافظه با نور و صدا.</p></section>
+<section class="band part" data-pg="start"><h2>بخش اول: آردوینو</h2><p>هشت فصل، از روشن کردن اولین LED تا ساختن یک بازی حافظه با نور و صدا.</p></section>
 
 <!-- CH1 -->
 <section id="ch1" data-ch="ch1">
@@ -700,7 +703,7 @@ delay(1000);</textarea>
 </section>
 
 <!-- PART 2 -->
-<section class="band part" style="background:var(--st)"><h2>بخش دوم: STM32</h2><p>همان مفاهیم، روی تراشه‌ای ۳۲ بیتی و پنج برابر سریع‌تر؛ و بعد، یک قدم به درون خود سخت‌افزار.</p></section>
+<section class="band part" style="background:var(--st)" data-pg="ch9"><h2>بخش دوم: STM32</h2><p>همان مفاهیم، روی تراشه‌ای ۳۲ بیتی و پنج برابر سریع‌تر؛ و بعد، یک قدم به درون خود سخت‌افزار.</p></section>
 
 <!-- CH9 -->
 <section id="ch9" data-ch="ch9" class="st">
@@ -923,7 +926,7 @@ delay(1000);</textarea>
 </section>
 
 <!-- HELP -->
-<section id="help" class="band" style="background:var(--hot2)">
+<section id="help" class="band" style="background:var(--hot2)" data-pg="help">
  <div class="wrap">
   <h2>چرا کار نمی‌کند؟</h2>
   <p>کار نکردن مدار بخشی عادی از الکترونیک است. حتی مهندس‌های باتجربه هم هر روز با آن روبه‌رو می‌شوند. به سؤال‌ها جواب دهید تا مشکل را پیدا کنیم.</p>
@@ -931,7 +934,7 @@ delay(1000);</textarea>
  </div>
 </section>
 
-<section class="band">
+<section class="band" data-pg="help">
  <div class="wrap prose" style="max-width:900px">
   <h2>واژه‌نامه</h2>
   <div class="scroll"><table class="stack">
@@ -943,11 +946,14 @@ delay(1000);</textarea>
  </div>
 </section>
 
+<nav id="pager" aria-label="رفتن به فصل بعد یا قبل"></nav>
+
 <footer class="band">
  <p>متن، کدها و ابزارهای تعاملی این کتاب برای استفادهٔ آموزشی آزادند. عکس‌ها مجوزهای جداگانهٔ خود را دارند که بالاتر آمده است.</p>
 </footer>
 
 <script src="codes.js"></script>
 <script src="book.js"></script>
+<script src="router.js"></script>
 </body>
 </html>

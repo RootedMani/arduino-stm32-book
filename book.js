@@ -70,15 +70,7 @@ document.querySelectorAll('[data-done]').forEach(b => b.addEventListener('click'
 }));
 drawProgress();
 
-const navLinks = [...document.querySelectorAll('#nav a')];
-const navObs = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) navLinks.forEach(a => {
-    const on = a.getAttribute('href') === '#' + e.target.id;
-    a.classList.toggle('on', on);
-    if (on) a.scrollIntoView({block: 'nearest', inline: 'center'});
-  });
-}), {rootMargin: '-40% 0px -55% 0px'});
-document.querySelectorAll('#start,section[id]').forEach(s => navObs.observe(s));
+/* nav active-state + per-chapter paging handled by router.js */
 
 /* ---------- shopping list ---------- */
 const SHOP = ['برد Arduino Uno R3 یا R4 با کابل USB', 'بردبورد (۴۰۰ یا ۸۳۰ سوراخه) و سیم جامپر نر به نر', 'LED قرمز، زرد و سبز (از هر کدام چند تا)', 'مقاومت ۲۲۰ یا ۳۳۰ اهم، ۱ کیلو و ۱۰ کیلو', '۳ دکمهٔ فشاری کوچک', 'پتانسیومتر ۱۰ کیلو', 'مقاومت نوری (LDR)', 'بوق پیزو پسیو', 'سروو موتور SG90', 'برای بخش دوم: برد STM32 Nucleo-F401RE و کابل Mini-USB آن'];
